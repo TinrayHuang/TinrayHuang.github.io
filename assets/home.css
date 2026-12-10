@@ -396,3 +396,40 @@ h1,h2,h3{font-family:var(--font-display)}
 .project-eye .photo-arrow{color:var(--ink)}
 .project-eye .featured-photo::after{border-color:rgba(43,98,139,.46)}
 @media(max-width:560px){.project-eye .eye-artwork{left:12%;width:114%}}
+
+/* Featured eye card: solid blue, preserved metallic photograph, white lettering.
+   Blend the photograph's black pixels into the solid blue background instead of
+   showing the black original or using an unreliable SVG silhouette crop. */
+.project-eye .featured-photo,
+.project-eye:hover .featured-photo{
+  background:#246fa8;
+  color:#fff;
+  filter:none;
+}
+.project-eye .featured-photo::before{background:none}
+.project-eye .featured-photo img,
+.project-eye:hover .featured-photo img{
+  display:block;
+  position:absolute;
+  top:0;
+  left:10%;
+  width:104%;
+  max-width:none;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  mix-blend-mode:lighten;
+  filter:none;
+  opacity:1;
+  transform:none;
+  transition:none;
+}
+.project-eye .photo-copy,
+.project-eye .photo-title,
+.project-eye .photo-arrow{color:#fff}
+.project-eye .photo-description{color:rgba(255,255,255,.92)}
+.project-eye .featured-photo::after{border-color:rgba(255,255,255,.56)}
+@media(max-width:560px){
+  .project-eye .featured-photo img,
+  .project-eye:hover .featured-photo img{width:114%;left:12%}
+}
