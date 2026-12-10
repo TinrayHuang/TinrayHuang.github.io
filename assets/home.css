@@ -397,32 +397,27 @@ h1,h2,h3{font-family:var(--font-display)}
 .project-eye .featured-photo::after{border-color:rgba(43,98,139,.46)}
 @media(max-width:560px){.project-eye .eye-artwork{left:12%;width:114%}}
 
-/* Featured eye card: solid blue, preserved metallic photograph, white lettering.
-   Blend the photograph's black pixels into the solid blue background instead of
-   showing the black original or using an unreliable SVG silhouette crop. */
+/* Eye featured card: replace *only* black photo pixels with transparency.
+   The original image is visible with original color and no CSS blending.
+   The background and foreground are identical at rest and on hover. */
 .project-eye .featured-photo,
 .project-eye:hover .featured-photo{
   background:#246fa8;
   color:#fff;
   filter:none;
 }
-.project-eye .featured-photo::before{background:none}
-.project-eye .featured-photo img,
-.project-eye:hover .featured-photo img{
+.project-eye .featured-photo::before{
+  background:none;
+}
+.project-eye .eye-artwork{
   display:block;
   position:absolute;
   top:0;
   left:10%;
   width:104%;
-  max-width:none;
   height:100%;
-  object-fit:cover;
-  object-position:center;
-  mix-blend-mode:lighten;
-  filter:none;
-  opacity:1;
-  transform:none;
-  transition:none;
+  pointer-events:none;
+  overflow:visible;
 }
 .project-eye .photo-copy,
 .project-eye .photo-title,
@@ -430,6 +425,5 @@ h1,h2,h3{font-family:var(--font-display)}
 .project-eye .photo-description{color:rgba(255,255,255,.92)}
 .project-eye .featured-photo::after{border-color:rgba(255,255,255,.56)}
 @media(max-width:560px){
-  .project-eye .featured-photo img,
-  .project-eye:hover .featured-photo img{width:114%;left:12%}
+  .project-eye .eye-artwork{width:114%;left:12%}
 }
